@@ -2,9 +2,9 @@ export default async function handler(req, res) {
   const allowedOrigin = "https://lim22739.github.io";
 
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-  res.setHeader("Vary", "Origin");
+res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+res.setHeader("Vary", "Origin");
 
   if (req.headers.origin && req.headers.origin !== allowedOrigin) {
     return res.status(403).json({
