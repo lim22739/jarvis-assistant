@@ -240,6 +240,7 @@ async function sendMessage() {
     /(tanggal berapa|hari apa|hari ini|bulan apa|tahun berapa)/i;
 
   if (timeQuestion.test(text) || dateQuestion.test(text)) {
+    alert("LOCAL TIME SYSTEM AKTIF");
     const now = new Date();
 
     const time = new Intl.DateTimeFormat("id-ID", {
