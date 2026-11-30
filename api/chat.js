@@ -1,4 +1,3 @@
-// JARVIS deployment update
 export default async function handler(req, res) {
   const allowedOrigin = "https://lim22739.github.io";
 
@@ -8,8 +7,9 @@ export default async function handler(req, res) {
   res.setHeader("Vary", "Origin");
 
   if (req.headers.origin && req.headers.origin !== allowedOrigin) {
-  return res.status(403).json({ error: "Origin tidak diizinkan" });
-  }
+    return res.status(403).json({
+      error: "Origin tidak diizinkan"
+    });
   }
 
   if (req.method === "OPTIONS") {
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
+          Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
@@ -54,7 +54,6 @@ export default async function handler(req, res) {
     );
 
     const result = await response.json();
-
     return res.status(response.status).json(result);
 
   } catch (error) {
