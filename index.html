@@ -231,41 +231,56 @@ async function sendMessage() {
     content: text
   });
 
-// JARVIS LOCAL TIME SYSTEM
-const timeQuestion =
-  /(jam berapa|pukul berapa|waktu sekarang|tanggal berapa|hari apa|hari ini|sekarang jam)/i;
 
-if (timeQuestion.test(text)) {
-  const now = new Date();
+  // JARVIS LOCAL TIME SYSTEM
+  const timeQuestion =
+    /(jam berapa|pukul berapa|waktu sekarang|sekarang jam)/i;
 
-  const answer =
-    "Sekarang pukul " +
-    new Intl.DateTimeFormat("id-ID", {
+  const dateQuestion =
+    /(tanggal berapa|hari apa|hari ini|bulan apa|tahun berapa)/i;
+
+  if (timeQuestion.test(text) || dateQuestion.test(text)) {
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
       hourCycle: "h23"
-    }).format(now) +
-    " WIB.\nHari dan tanggal: " +
-    new Intl.DateTimeFormat("id-ID", {
+    }).format(now);
+
+    const date = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
       weekday: "long",
       day: "numeric",
       month: "long",
       year: "numeric"
     }).format(now);
 
-  messages.push({
-    role: "assistant",
-    content: answer
-  });
+    let answer;
 
-  addMessage(answer, "bot");
+    if (timeQuestion.test(text) && dateQuestion.test(text)) {
+      answer = `Sekarang pukul ${time} WIB, ${date}.`;
+    } else if (timeQuestion.test(text)) {
+      answer = `Sekarang pukul ${time} WIB.`;
+    } else {
+      answer = `Hari ini ${date}.`;
+    }
 
-  if (voiceEnabled) speak(answer);
+    messages.push({
+      role: "assistant",
+      content: answer
+    });
 
-  statusText.textContent = "JARVIS ONLINE";
-  return;
-}
+    addMessage(answer, "bot");
+
+    if (voiceEnabled) speak(answer);
+
+    statusText.textContent = "JARVIS ONLINE";
+    return;
+  }
+
   
   sendBtn.disabled = true;
   statusText.textContent = "JARVIS SEDANG BERPIKIR...";
