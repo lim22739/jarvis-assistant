@@ -290,24 +290,17 @@ window.authReady = initializeJarvisAuth()
   })
 
 .catch(error => {
-
   console.error("JARVIS AUTH ERROR:", error);
 
   const status = document.getElementById("status");
 
-  status.textContent =
-    "SUPABASE ERROR: " +
-    (error.message || String(error));
-
-  addMessage(
-    "DETAIL AUTENTIKASI: " +
-    (error.message || String(error)),
-    "bot",
-    true
-  );
+  if (status) {
+    status.textContent =
+      "SUPABASE ERROR: " +
+      (error.message || String(error));
+  }
 
   return null;
-
 });
 
 </script>
