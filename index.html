@@ -273,5 +273,16 @@ function clearChat(){
   addMessage("Riwayat percakapan dibersihkan. JARVIS siap.","bot");
 }
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("JARVIS PWA READY"))
+      .catch(error => console.error("SW ERROR:", error));
+  });
+}
+</script>
+
 </body>
 </html>
