@@ -231,6 +231,42 @@ async function sendMessage() {
     content: text
   });
 
+// JARVIS LOCAL TIME SYSTEM
+const timeQuestion =
+  /(jam berapa|pukul berapa|waktu sekarang|tanggal berapa|hari apa|hari ini|sekarang jam)/i;
+
+if (timeQuestion.test(text)) {
+  const now = new Date();
+
+  const answer =
+    "Sekarang pukul " +
+    new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }).format(now) +
+    " WIB.\nHari dan tanggal: " +
+    new Intl.DateTimeFormat("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(now);
+
+  messages.push({
+    role: "assistant",
+    content: answer
+  });
+
+  addMessage(answer, "bot");
+
+  if (voiceEnabled) speak(answer);
+
+  statusText.textContent = "JARVIS ONLINE";
+  return;
+}
+  
   sendBtn.disabled = true;
   statusText.textContent = "JARVIS SEDANG BERPIKIR...";
 
