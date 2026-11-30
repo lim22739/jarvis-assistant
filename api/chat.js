@@ -1,4 +1,7 @@
 export default async function handler(req, res) {
+    console.log("JARVIS API TERPANGGIL");
+  console.log("METHOD:", req.method);
+  console.log("ORIGIN:", req.headers.origin);
   const allowedOrigin = "https://lim22739.github.io";
 
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
