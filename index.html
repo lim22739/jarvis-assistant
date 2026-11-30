@@ -46,6 +46,9 @@ footer{text-align:center;padding:20px;color:#658398;font-size:12px}
 </div>
 
 <div class="actions">
+  <button onclick="testVercel()" style="width:100%;margin-top:10px">
+  TES KONEKSI VERCEL
+  </button>
 <button class="secondary" onclick="startVoice()">🎤 BICARA</button>
 <button class="secondary" onclick="toggleSpeech()">🔊 SUARA</button>
 <button class="secondary" onclick="clearChat()">HAPUS CHAT</button>
@@ -67,7 +70,39 @@ let messages = [{
 }];
 
 let voiceEnabled = true;
+async function testVercel() {
+  try {
+    statusText.textContent = "MENGUJI KONEKSI VERCEL...";
 
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: [
+          {
+            role: "user",
+            content: "Tes koneksi JARVIS"
+          }
+        ]
+      })
+    });
+
+    const result = await response.text();
+
+    addMessage(
+      "TES VERCEL HTTP " + response.status + "\n" + result,
+      "bot"
+    );
+
+    statusText.textContent = "TES SELESAI";
+
+  } catch (error) {
+    addMessage("TES VERCEL GAGAL: " + error.message, "bot", true);
+    statusText.textContent = "KONEKSI GAGAL";
+  }
+}
 function cleanMarkdown(text){
   return String(text)
     .replace(/\*\*/g,"")
