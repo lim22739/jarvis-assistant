@@ -7,10 +7,9 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Vary", "Origin");
 
-  if (req.headers.origin !== allowedOrigin) {
-    return res.status(403).json({
-      error: "Origin tidak diizinkan"
-    });
+  if (req.headers.origin && req.headers.origin !== allowedOrigin) {
+  return res.status(403).json({ error: "Origin tidak diizinkan" });
+  }
   }
 
   if (req.method === "OPTIONS") {
