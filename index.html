@@ -363,9 +363,11 @@ try {
       content: answer
     });
 
-    loading.innerHTML = formatMarkdown(answer)
-  .replace(/\*\*/g, "");
+    const cleanAnswer = answer
+  .replace(/\*\*/g, "")
+  .replace(/__/g, "");
 
+loading.textContent = cleanAnswer;
     if (voiceEnabled) {
       speak(answer);
     }
