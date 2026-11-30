@@ -240,6 +240,9 @@ async function sendMessage() {
   );
 
   try {
+    console.log("JARVIS: POST diterima");
+console.log("GROQ MODEL:", process.env.GROQ_MODEL);
+console.log("JUMLAH PESAN:", messages.length);
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
@@ -250,7 +253,18 @@ async function sendMessage() {
       })
     });
 
-    const data = await response.json();
+    const raw = await response.text();
+
+console.log("JARVIS HTTP STATUS:", response.status);
+console.log("JARVIS SERVER RESPONSE:", raw);
+
+let data;
+
+try {
+  data = JSON.parse(raw);
+} catch {
+  throw new Error("Respons server bukan JSON: " + raw);
+}
 
     if (!response.ok) {
       throw new Error(
