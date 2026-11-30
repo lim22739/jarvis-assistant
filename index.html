@@ -261,6 +261,7 @@ async function sendMessage() {
     let answer;
 
     if (timeQuestion.test(text) && dateQuestion.test(text)) {
+      console.log("JARVIS LOCAL TIME AKTIF");
       answer = `Sekarang pukul ${time} WIB, ${date}.`;
     } else if (timeQuestion.test(text)) {
       answer = `Sekarang pukul ${time} WIB.`;
