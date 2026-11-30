@@ -1,13 +1,13 @@
 export default async function handler(req, res) {
-    console.log("JARVIS API TERPANGGIL");
-  console.log("METHOD:", req.method);
-  console.log("ORIGIN:", req.headers.origin);
   const allowedOrigin = "https://lim22739.github.io";
 
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
-res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Vary", "Origin");
+
+  console.log("JARVIS API TERPANGGIL");
+  console.log("METHOD:", req.method);
 
   if (req.headers.origin && req.headers.origin !== allowedOrigin) {
     return res.status(403).json({
@@ -25,7 +25,9 @@ res.setHeader("Vary", "Origin");
     });
   }
 
-  if (!process.env.GROQ_API_KEY) {
+  const env = globalThis.process?.env || {};
+
+  if (!env.GROQ_API_KEY) {
     return res.status(500).json({
       error: "GROQ_API_KEY belum diatur"
     });
@@ -45,11 +47,11 @@ res.setHeader("Vary", "Origin");
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+          Authorization: `Bearer ${env.GROQ_API_KEY}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+          model: env.GROQ_MODEL || "openai/gpt-oss-20b",
           messages: messages.slice(-20),
           max_completion_tokens: 1024
         })
@@ -57,11 +59,17 @@ res.setHeader("Vary", "Origin");
     );
 
     const result = await response.json();
+
+    console.log("GROQ STATUS:", response.status);
+
     return res.status(response.status).json(result);
 
   } catch (error) {
+    console.error("JARVIS ERROR:", error?.message);
+
     return res.status(500).json({
-      error: "Gagal menghubungi Groq"
+      error: "Gagal menghubungi Groq",
+      detail: error?.message || "Unknown error"
     });
   }
 }
