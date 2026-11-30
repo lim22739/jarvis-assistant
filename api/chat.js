@@ -1,3 +1,4 @@
+// JARVIS Vercel deployment update
 export default async function handler(req, res) {
   const allowedOrigin = "https://lim22739.github.io";
 
