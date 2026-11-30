@@ -241,7 +241,6 @@ async function sendMessage() {
 
   try {
     console.log("JARVIS: POST diterima");
-console.log("GROQ MODEL:", process.env.GROQ_MODEL);
 console.log("JUMLAH PESAN:", messages.length);
     const response = await fetch(API_URL, {
       method: "POST",
