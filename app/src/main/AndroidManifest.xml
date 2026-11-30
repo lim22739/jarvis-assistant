@@ -1,0 +1,43 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Koneksi internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Mikrofon -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Informasi baterai -->
+    <uses-permission android:name="android.permission.BATTERY_STATS" />
+
+    <!-- Kontak -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- Kalender -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <!-- Fitur aplikasi -->
+    <application
+        android:allowBackup="false"
+        android:label="JARVIS ULTIMATE"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
