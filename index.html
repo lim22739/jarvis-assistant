@@ -227,7 +227,27 @@ async function initializeJarvisAuth() {
 
 
 // Promise global, dibuat satu kali.
-const authReady = initializeJarvisAuth()
+
+window.authReady = initializeJarvisAuth()
+  .then(session => {
+    if (!session || !session.access_token) {
+      throw new Error("Sesi Supabase tidak tersedia.");
+    }
+
+    document.getElementById("status").textContent =
+      "SUPABASE ONLINE • JARVIS SIAP";
+
+    return session;
+  })
+  .catch(error => {
+    console.error("JARVIS AUTH ERROR:", error);
+
+    document.getElementById("status").textContent =
+      "SUPABASE AUTH GAGAL";
+
+    return null;
+  });
+  
   .then(session => {
 
     if (!session || !session.access_token) {
@@ -287,8 +307,7 @@ let voiceEnabled = true;
 
 async function getAuthSession() {
 
-  const session = await authReady;
-
+  const session = await window.authReady;
   if (!session || !session.access_token) {
     throw new Error(
       "Autentikasi Supabase gagal. Periksa URL dan Publishable Key."
