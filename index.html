@@ -58,8 +58,41 @@ footer{text-align:center;padding:20px;color:#658398;font-size:12px}
 
 <footer>JARVIS ULTIMATE • AI POWERED BY GROQ</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+const SUPABASE_URL = "PROJECT_URL_ASLI";
+const SUPABASE_ANON_KEY = "PUBLISHABLE_KEY_ASLI";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+async function initializeJarvisAuth() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  if (data.session) {
+    console.log("JARVIS USER:", data.session.user.id);
+    return data.session;
+  }
+
+  const { data: authData, error: authError } =
+    await supabaseClient.auth.signInAnonymously();
+
+  if (authError) throw authError;
+
+  console.log("JARVIS AUTH BERHASIL:", authData.user.id);
+
+  return authData.session;
+}
+
+initializeJarvisAuth().catch(error => {
+  console.error("JARVIS AUTH ERROR:", error);
+});
+</script>
 
 <script>
 const SUPABASE_URL = "ISI_PROJECT_URL_KAMU";
