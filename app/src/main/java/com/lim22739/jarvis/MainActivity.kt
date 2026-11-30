@@ -20,7 +20,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
 
     private lateinit var webView: WebView
     private var pendingAudioRequest: PermissionRequest? = null
@@ -28,16 +28,14 @@ class MainActivity : Activity() {
     private val requestAudio =
         registerForActivityResult(
             ActivityResultContracts.RequestPermission()
-        ) { granted: Boolean ->
+        ) { granted ->
 
             val request = pendingAudioRequest
             pendingAudioRequest = null
 
             if (granted && request != null) {
                 request.grant(
-                    arrayOf(
-                        PermissionRequest.RESOURCE_AUDIO_CAPTURE
-                    )
+                    arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
                 )
             } else {
                 request?.deny()
@@ -47,7 +45,7 @@ class MainActivity : Activity() {
     private val requestContacts =
         registerForActivityResult(
             ActivityResultContracts.RequestPermission()
-        ) { granted: Boolean ->
+        ) { granted ->
 
             if (granted) {
                 showContacts()
@@ -59,7 +57,7 @@ class MainActivity : Activity() {
     private val requestCalendar =
         registerForActivityResult(
             ActivityResultContracts.RequestPermission()
-        ) { granted: Boolean ->
+        ) { granted ->
 
             if (granted) {
                 openCalendarApp()
@@ -191,18 +189,14 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun openSettings() {
             runOnUiThread {
-                startActivity(
-                    Intent(Settings.ACTION_SETTINGS)
-                )
+                startActivity(Intent(Settings.ACTION_SETTINGS))
             }
         }
 
         @JavascriptInterface
         fun openWifiSettings() {
             runOnUiThread {
-                startActivity(
-                    Intent(Settings.ACTION_WIFI_SETTINGS)
-                )
+                startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
             }
         }
 
@@ -291,11 +285,12 @@ class MainActivity : Activity() {
 
     private fun showContacts() {
         try {
-            val intent = Intent(
-                Intent.ACTION_VIEW,
-                ContactsContract.Contacts.CONTENT_URI
+            startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    ContactsContract.Contacts.CONTENT_URI
+                )
             )
-            startActivity(intent)
         } catch (e: Exception) {
             toast("Kontak tidak dapat dibuka")
         }
@@ -303,11 +298,12 @@ class MainActivity : Activity() {
 
     private fun openCalendarApp() {
         try {
-            val intent = Intent(
-                Intent.ACTION_VIEW,
-                CalendarContract.CONTENT_URI
+            startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    CalendarContract.CONTENT_URI
+                )
             )
-            startActivity(intent)
         } catch (e: Exception) {
             toast("Kalender tidak dapat dibuka")
         }
@@ -346,4 +342,3 @@ class MainActivity : Activity() {
         super.onDestroy()
     }
 }
-
