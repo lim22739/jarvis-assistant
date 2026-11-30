@@ -363,7 +363,8 @@ try {
       content: answer
     });
 
-    loading.innerHTML = formatMarkdown(answer);
+    loading.innerHTML = formatMarkdown(answer)
+  .replace(/\*\*/g, "");
 
     if (voiceEnabled) {
       speak(answer);
