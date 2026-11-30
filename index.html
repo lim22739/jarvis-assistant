@@ -2,609 +2,274 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061426">
-<meta name="description" content="JARVIS Personal AI Assistant">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>JARVIS AI</title>
 
-<link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
 
-<title>JARVIS AI Assistant</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #050b18;
-  color: #e9faff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  padding: 22px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #12344d;
-}
-
-.logo {
-  color: #00dcff;
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 4px;
-}
-
-.status {
-  font-size: 11px;
-  color: #00ffae;
-}
-
-main {
-  max-width: 550px;
-  margin: auto;
-  padding: 25px 18px;
-}
-
-.greeting {
-  text-align: center;
-  margin-top: 15px;
-}
-
-.greeting h1 {
-  font-size: 27px;
-  color: #00dcff;
-  margin-bottom: 10px;
-}
-
-.greeting p {
-  color: #9bb7c8;
-  font-size: 14px;
-}
-
-.reactor {
-  width: 210px;
-  height: 210px;
-  border: 2px solid #00cfff;
-  border-radius: 50%;
-  margin: 35px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 0 25px #008cff55,
-              inset 0 0 25px #008cff33;
-  position: relative;
-}
-
-.reactor::before,
-.reactor::after {
-  content: "";
-  position: absolute;
-  border: 1px solid #008cff;
-  border-radius: 50%;
-}
-
-.reactor::before {
-  inset: 14px;
-}
-
-.reactor::after {
-  inset: 30px;
-}
-
-.reactor.active {
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 50px #00d9ff;
-  }
-}
-
-.reactor span {
-  font-size: 65px;
-  color: #00dcff;
-  z-index: 1;
-  font-weight: bold;
-}
-
-.info {
-  text-align: center;
-  color: #00dcff;
-  font-size: 13px;
-  min-height: 22px;
-  margin-bottom: 20px;
-}
-
-.controls {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-button {
-  border: 1px solid #00bfff;
-  background: #09243a;
-  color: white;
-  padding: 14px 20px;
-  border-radius: 12px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-button:active {
-  background: #006c99;
-}
-
-.mic {
-  width: 75px;
-  height: 75px;
-  border-radius: 50%;
-  font-size: 29px;
-  background: #003d5b;
-  box-shadow: 0 0 20px #008cff66;
-}
-
-.chat {
-  background: #091728;
-  border: 1px solid #123b55;
-  border-radius: 15px;
-  padding: 15px;
-}
-
-.chat h3 {
-  color: #00dcff;
-  margin-bottom: 12px;
-}
-
-.messages {
-  height: 190px;
-  overflow-y: auto;
-  margin-bottom: 12px;
-  font-size: 13px;
-}
-
-.message {
-  margin: 10px 0;
-  padding: 10px;
-  border-radius: 9px;
-  background: #10263b;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.user {
-  border-left: 3px solid #00dcff;
-}
-
-.jarvis {
-  border-left: 3px solid #00ffae;
-}
-
-.input-area {
-  display: flex;
-  gap: 8px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  padding: 13px;
-  border: 1px solid #164b68;
-  border-radius: 9px;
-  background: #061426;
-  color: white;
-  outline: none;
-}
-
-.send {
-  padding: 12px 15px;
-}
-
-footer {
-  text-align: center;
-  color: #58778b;
-  font-size: 11px;
-  padding: 25px;
-}
-</style>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #07111f;
+      color: #e8f5ff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: #101e30;
+      border: 1px solid #1d8db5;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 30px #007da633;
+    }
+    h1 {
+      text-align: center;
+      color: #36d8ff;
+      letter-spacing: 5px;
+    }
+    #status {
+      text-align: center;
+      color: #8daebe;
+      margin-bottom: 20px;
+    }
+    #output {
+      min-height: 130px;
+      padding: 15px;
+      background: #07111f;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #287d9b;
+      background: #07111f;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    button {
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #087da5;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active { opacity: .7; }
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .full { width: 100%; margin-top: 10px; }
+    .small {
+      color: #8daebe;
+      font-size: 12px;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
 </head>
 
 <body>
+  <main class="container">
+    <h1>J.A.R.V.I.S</h1>
+    <div id="status">Sistem siap</div>
 
-<header>
-  <div class="logo">JARVIS</div>
-  <div class="status" id="connection">● SYSTEM READY</div>
-</header>
+    <div id="output">Halo! Saya JARVIS. Ada yang bisa saya bantu?</div>
 
-<main>
+    <input
+      id="command"
+      type="text"
+      placeholder="Ketik perintah untuk JARVIS..."
+      autocomplete="off"
+    >
 
-  <section class="greeting">
-    <h1>PERSONAL AI</h1>
-    <p>Selamat datang. Sistem JARVIS siap membantu.</p>
-  </section>
+    <button class="full" onclick="sendCommand()">
+      KIRIM PERINTAH
+    </button>
 
-  <div class="reactor" id="reactor">
-    <span>J</span>
-  </div>
-
-  <div class="info" id="info">
-    Tekan mikrofon untuk berbicara
-  </div>
-
-  <div class="controls">
-    <button class="mic" id="micButton"
-      aria-label="Aktifkan mikrofon">🎙</button>
-    <button id="stopButton">STOP VOICE</button>
-  </div>
-
-  <section class="chat">
-    <h3>JARVIS CONVERSATION</h3>
-
-    <div class="messages" id="messages">
-      <div class="message jarvis">
-        JARVIS: Halo! Saya siap menerima perintah Anda.
-      </div>
+    <div class="buttons">
+      <button onclick="startListening()">🎤 BICARA</button>
+      <button onclick="stopListening()">⏹ BERHENTI</button>
     </div>
 
-    <div class="input-area">
-      <input id="userInput"
-        placeholder="Ketik perintah..."
-        autocomplete="off">
-      <button class="send" id="sendButton">KIRIM</button>
+    <button class="full" onclick="showHelp()">DAFTAR PERINTAH</button>
+
+    <div class="small">
+      JARVIS AI • Web Assistant
     </div>
-  </section>
-
-</main>
-
-<footer>
-  JARVIS PERSONAL ASSISTANT · VERSION 2.0
-</footer>
+  </main>
 
 <script>
 "use strict";
 
-// ============================
-// JARVIS CONFIGURATION
-// ============================
-
-const $ = id => document.getElementById(id);
-
-const info = $("info");
-const messages = $("messages");
-const reactor = $("reactor");
-const micButton = $("micButton");
-
-let recognition = null;
-let isListening = false;
-let speechEnabled = true;
-
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-// ============================
-// CHAT DISPLAY
-// ============================
-
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent =
-    (type === "user" ? "ANDA: " : "JARVIS: ") + text;
-
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
-}
-
-// ============================
-// TEXT TO SPEECH
-// ============================
+const output = document.getElementById("output");
+const statusText = document.getElementById("status");
+const commandInput = document.getElementById("command");
 
 function speak(text) {
-  if (!speechEnabled ||
-      !("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) return;
 
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "id-ID";
   utterance.rate = 1;
-  utterance.pitch = 1;
-  utterance.volume = 1;
-
-  utterance.onstart = () => {
-    info.textContent = "JARVIS sedang berbicara...";
-    reactor.classList.add("active");
-  };
-
-  utterance.onend = () => {
-    reactor.classList.remove("active");
-    info.textContent = "Sistem siap";
-  };
 
   window.speechSynthesis.speak(utterance);
 }
 
-// ============================
-// OPEN SUPPORTED DESTINATIONS
-// ============================
+function reply(text, voice = true) {
+  output.textContent = "JARVIS: " + text;
+  if (voice) speak(text);
+}
 
 function openDestination(name, url) {
-  addMessage("Membuka " + name, "jarvis");
-  speak("Baik, membuka " + name);
-
-  // Navigasi dilakukan setelah tindakan pengguna.
-  window.location.href = url;
+  reply("Membuka " + name);
+  window.open(url, "_blank", "noopener");
 }
 
-// ============================
-// OFFLINE COMMAND ENGINE
-// ============================
+function processCommand(rawCommand) {
+  const cmd = rawCommand.toLowerCase().trim();
 
-function processCommand(rawText) {
-  const text = rawText.toLowerCase().trim();
+  if (!cmd) return reply("Silakan masukkan perintah.");
 
-  if (!text) return;
+  output.textContent = "Kamu: " + rawCommand;
 
-  addMessage(rawText, "user");
-
-  let answer = "";
-
-  if (
-    text.includes("halo") ||
-    text.includes("hai") ||
-    text.includes("hello")
-  ) {
-    answer = "Halo! Saya JARVIS, asisten pribadi Anda.";
-
-  } else if (text.includes("nama kamu")) {
-    answer = "Nama saya JARVIS, personal AI assistant.";
-
-  } else if (
-    text.includes("jam berapa") ||
-    text.includes("waktu sekarang")
-  ) {
-    answer = "Sekarang pukul " +
-      new Date().toLocaleTimeString("id-ID");
-
-  } else if (
-    text.includes("tanggal") ||
-    text.includes("hari apa")
-  ) {
-    answer = "Sekarang " +
-      new Date().toLocaleDateString("id-ID", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-
-  } else if (text.includes("bantuan")) {
-    answer =
-      "Anda dapat meminta saya menyebutkan waktu, tanggal, " +
-      "menyapa, atau membuka YouTube dan Google.";
-
-  } else if (text.includes("youtube")) {
-    openDestination(
-      "YouTube",
-      "https://www.youtube.com/"
-    );
-    return;
-
-  } else if (
-    text.includes("google") ||
-    text.includes("cari di internet")
-  ) {
-    openDestination(
-      "Google",
-      "https://www.google.com/"
-    );
-    return;
-
-  } else if (text.includes("chatgpt")) {
-    openDestination(
-      "ChatGPT",
-      "https://chatgpt.com/"
-    );
-    return;
-
-  } else if (
-    text.includes("berhenti bicara") ||
-    text.includes("stop voice")
-  ) {
-    window.speechSynthesis.cancel();
-    answer = "Baik, suara dihentikan.";
-
-  } else {
-    answer =
-      "Maaf, perintah tersebut belum tersedia dalam mode offline. " +
-      "Fitur AI online akan ditambahkan melalui backend.";
+  if (cmd.includes("halo") || cmd.includes("hai")) {
+    return reply("Halo! Sistem JARVIS siap membantu.");
   }
 
-  addMessage(answer, "jarvis");
-  speak(answer);
+  if (cmd.includes("nama saya")) {
+    return reply("Senang bertemu denganmu. Saya JARVIS.");
+  }
+
+  if (cmd.includes("jam")) {
+    return reply("Sekarang pukul " +
+      new Date().toLocaleTimeString("id-ID"));
+  }
+
+  if (cmd.includes("tanggal")) {
+    return reply("Hari ini " +
+      new Date().toLocaleDateString("id-ID", {
+        dateStyle: "full"
+      }));
+  }
+
+  if (cmd.includes("youtube")) {
+    return openDestination("YouTube", "https://www.youtube.com/");
+  }
+
+  if (cmd.includes("google")) {
+    return openDestination("Google", "https://www.google.com/");
+  }
+
+  if (cmd.includes("chatgpt")) {
+    return openDestination("ChatGPT", "https://chatgpt.com/");
+  }
+
+  if (cmd.includes("whatsapp") || cmd === "buka wa") {
+    return openDestination("WhatsApp Web", "https://web.whatsapp.com/");
+  }
+
+  if (cmd.includes("bantuan") || cmd.includes("perintah")) {
+    return showHelp();
+  }
+
+  reply("Maaf, saya belum mengenali perintah tersebut.");
 }
 
-// ============================
-// SPEECH RECOGNITION
-// ============================
+function sendCommand() {
+  const value = commandInput.value;
+  commandInput.value = "";
+  processCommand(value);
+}
+
+commandInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") sendCommand();
+});
+
+function showHelp() {
+  reply(
+    "Perintah yang tersedia: halo, jam, tanggal, buka YouTube, buka Google, buka ChatGPT, buka WhatsApp."
+  );
+}
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let recognition = null;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "id-ID";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    statusText.textContent = "Mendengarkan...";
+  };
+
+  recognition.onresult = event => {
+    const text = event.results[0][0].transcript;
+    commandInput.value = text;
+    processCommand(text);
+  };
+
+  recognition.onerror = event => {
+    statusText.textContent = "Mikrofon: " + event.error;
+  };
+
+  recognition.onend = () => {
+    statusText.textContent = "Sistem siap";
+  };
+}
 
 function startListening() {
-  if (!window.isSecureContext) {
-    info.textContent =
-      "Mikrofon membutuhkan HTTPS atau localhost.";
-    addMessage(
-      "Halaman belum berada di konteks aman. Buka melalui HTTPS.",
-      "jarvis"
-    );
-    return;
+  if (!recognition) {
+    return reply("Browser ini tidak mendukung pengenalan suara.");
   }
 
-  if (!SpeechRecognition) {
-    info.textContent =
-      "Browser belum mendukung pengenalan suara.";
-    return;
+  try {
+    recognition.start();
+  } catch (error) {
+    statusText.textContent = "Mikrofon sedang digunakan.";
   }
+}
 
-  if (!navigator.mediaDevices ||
-      !navigator.mediaDevices.getUserMedia) {
-    info.textContent =
-      "Akses mikrofon tidak tersedia.";
-    return;
-  }
+function stopListening() {
+  if (recognition) recognition.stop();
+  statusText.textContent = "Mikrofon berhenti";
+}
 
-  if (isListening) {
-    recognition.stop();
-    return;
-  }
-
-  navigator.mediaDevices.getUserMedia({
-    audio: true
-  }).then(stream => {
-
-    // Tutup stream tes. Mesin pengenalan suara
-    // akan mengelola akses mikrofon berikutnya.
-    stream.getTracks().forEach(track => track.stop());
-
-    recognition = new SpeechRecognition();
-    recognition.lang = "id-ID";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => {
-      isListening = true;
-      reactor.classList.add("active");
-      info.textContent = "JARVIS sedang mendengarkan...";
-      micButton.textContent = "⏹";
-    };
-
-    recognition.onresult = event => {
-      const transcript =
-        event.results[0][0].transcript;
-
-      processCommand(transcript);
-    };
-
-    recognition.onerror = event => {
-      const errors = {
-        "not-allowed":
-          "Izin mikrofon ditolak. Periksa izin situs dan Android.",
-        "service-not-allowed":
-          "Layanan pengenalan suara tidak diizinkan.",
-        "no-speech":
-          "Suara tidak terdeteksi. Coba lagi.",
-        "network":
-          "Layanan pengenalan suara membutuhkan koneksi jaringan.",
-        "audio-capture":
-          "Mikrofon tidak dapat digunakan."
-      };
-
-      info.textContent =
-        errors[event.error] ||
-        "Kesalahan mikrofon: " + event.error;
-    };
-
-    recognition.onend = () => {
-      isListening = false;
-      reactor.classList.remove("active");
-      micButton.textContent = "🎙";
-      info.textContent = "Sistem siap";
-    };
-
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", async () => {
     try {
-      recognition.start();
+      await navigator.serviceWorker.register("./sw.js");
+      statusText.textContent = "JARVIS aktif • Offline cache siap";
     } catch (error) {
-      info.textContent =
-        "Tidak dapat memulai mikrofon: " + error.message;
+      statusText.textContent = "Service Worker gagal diaktifkan";
+      console.error(error);
     }
-
-  }).catch(error => {
-    let message = "Mikrofon tidak dapat diakses.";
-
-    if (error.name === "NotAllowedError" ||
-        error.name === "PermissionDeniedError") {
-      message =
-        "Akses mikrofon ditolak. Izinkan mikrofon untuk situs JARVIS.";
-    } else if (error.name === "NotFoundError") {
-      message = "Mikrofon tidak ditemukan.";
-    }
-
-    info.textContent = message;
-    addMessage(message, "jarvis");
   });
 }
-
-// ============================
-// BUTTON EVENTS
-// ============================
-
-micButton.addEventListener("click", startListening);
-
-$("sendButton").addEventListener("click", () => {
-  const input = $("userInput");
-  const value = input.value.trim();
-
-  if (!value) return;
-
-  input.value = "";
-  processCommand(value);
-});
-
-$("userInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    $("sendButton").click();
-  }
-});
-
-$("stopButton").addEventListener("click", () => {
-  speechEnabled = false;
-
-  if (recognition && isListening) {
-    recognition.stop();
-  }
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-
-  reactor.classList.remove("active");
-  info.textContent = "Suara dihentikan";
-});
-
-$("connection").textContent =
-  navigator.onLine ? "● ONLINE" : "● OFFLINE";
-
-window.addEventListener("online", () => {
-  $("connection").textContent = "● ONLINE";
-});
-
-window.addEventListener("offline", () => {
-  $("connection").textContent = "● OFFLINE";
-});
-
-if ("serviceWorker" in navigator &&
-    window.isSecureContext) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.error(error));
-  });
-}
-
-// ============================
-// READY
-// ============================
-
-console.log("JARVIS SYSTEM INITIALIZED");
 </script>
-
 </body>
 </html>
