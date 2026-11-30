@@ -59,6 +59,17 @@ footer{text-align:center;padding:20px;color:#658398;font-size:12px}
 <footer>JARVIS ULTIMATE • AI POWERED BY GROQ</footer>
 
 <script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "ISI_PROJECT_URL_KAMU";
+const SUPABASE_ANON_KEY = "ISI_PUBLISHABLE_KEY_KAMU";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+</script>
 const API_URL = "https://jarvis-assistant-nine-omega.vercel.app/api/chat";
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
