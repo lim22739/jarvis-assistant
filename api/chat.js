@@ -1,19 +1,18 @@
 export default async function handler(req, res) {
   const allowedOrigin = "https://lim22739.github.io";
+  const origin = req.headers.origin;
+
+  if (origin && origin !== allowedOrigin) {
+    return res.status(403).json({
+      error: "Origin tidak diizinkan",
+      receivedOrigin: origin
+    });
+  }
 
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Vary", "Origin");
-
-  console.log("JARVIS API TERPANGGIL");
-  console.log("METHOD:", req.method);
-
-  if (req.headers.origin && req.headers.origin !== allowedOrigin) {
-    return res.status(403).json({
-      error: "Origin tidak diizinkan"
-    });
-  }
 
   if (req.method === "OPTIONS") {
     return res.status(204).end();
@@ -25,15 +24,15 @@ export default async function handler(req, res) {
     });
   }
 
-  const env = globalThis.process?.env || {};
-
-  if (!env.GROQ_API_KEY) {
-    return res.status(500).json({
-      error: "GROQ_API_KEY belum diatur"
-    });
-  }
-
   try {
+    const env = globalThis.process?.env || {};
+
+    if (!env.GROQ_API_KEY) {
+      return res.status(500).json({
+        error: "GROQ_API_KEY belum diatur"
+      });
+    }
+
     const { messages } = req.body || {};
 
     if (!Array.isArray(messages)) {
@@ -60,12 +59,10 @@ export default async function handler(req, res) {
 
     const result = await response.json();
 
-    console.log("GROQ STATUS:", response.status);
-
     return res.status(response.status).json(result);
 
   } catch (error) {
-    console.error("JARVIS ERROR:", error?.message);
+    console.error("JARVIS ERROR:", error);
 
     return res.status(500).json({
       error: "Gagal menghubungi Groq",
