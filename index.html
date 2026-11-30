@@ -193,69 +193,81 @@ footer {
   JARVIS ULTIMATE • AI POWERED BY GROQ
 </footer>
 
-
-<!-- =================================
-     1. SUPABASE SDK
-================================= -->
-
+<!-- SUPABASE SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-
-<!-- =================================
-     2. SUPABASE CONFIGURATION
-================================= -->
-
+<!-- SUPABASE AUTHENTICATION -->
 <script>
 
-// Masukkan konfigurasi Supabase asli.
-const SUPABASE_URL = "https://iqmcbbdzsxodsiumtfrr.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_JZjVtw8aK0ydMMOwU9k0wg_uhnzqUdU";
+// =================================
+// 1. SUPABASE CONFIGURATION
+// =================================
+
+const SUPABASE_URL =
+  "https://iqmcbbdzsxodsiumtfrr.supabase.co";
+
+// Masukkan kembali Publishable Key milikmu.
+// Jangan gunakan Service Role Key.
+const SUPABASE_ANON_KEY =
+  "sb_publishable_JZjVtw8aK0ydMMOwU9k0wg_uhnzqUdU";
 
 let supabaseClient = null;
 
+window.jarvisAuthError = null;
+
+
+// =================================
+// 2. INITIALIZE SUPABASE
+// =================================
+
 async function initializeJarvisAuth() {
 
-  // Periksa SDK.
-  if (!window.supabase) {
+  if (!window.supabase ||
+      typeof window.supabase.createClient !== "function") {
     throw new Error(
-      "Supabase SDK gagal dimuat."
+      "Supabase SDK gagal dimuat. Periksa koneksi internet."
     );
   }
 
-  // Periksa konfigurasi.
   if (
-    SUPABASE_URL.includes("ISI_") ||
-    SUPABASE_ANON_KEY.includes("ISI_")
+    !SUPABASE_URL.startsWith("https://") ||
+    SUPABASE_ANON_KEY.includes("GANTI_") ||
+    !SUPABASE_ANON_KEY.trim()
   ) {
     throw new Error(
-      "URL atau Publishable Key belum diisi."
+      "Konfigurasi Supabase belum lengkap."
     );
   }
 
-  // Buat client satu kali.
   supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
 
-  // Periksa sesi.
-  const { data, error } =
-    await supabaseClient.auth.getSession();
+  // Periksa sesi yang sudah ada.
+  const {
+    data: sessionData,
+    error: sessionError
+  } = await supabaseClient.auth.getSession();
 
-  if (error) {
+  if (sessionError) {
     throw new Error(
-      "Gagal mengambil sesi: " + error.message
+      "Gagal mengambil sesi: " + sessionError.message
     );
   }
 
-  // Jika sesi sudah ada.
-  if (data.session) {
-    return data.session;
+  if (
+    sessionData.session &&
+    sessionData.session.access_token
+  ) {
+    return sessionData.session;
   }
 
-  // Login anonim.
-  const { data: authData, error: authError } =
-    await supabaseClient.auth.signInAnonymously();
+  // Login anonim jika belum ada sesi.
+  const {
+    data: authData,
+    error: authError
+  } = await supabaseClient.auth.signInAnonymously();
 
   if (authError) {
     throw new Error(
@@ -263,56 +275,62 @@ async function initializeJarvisAuth() {
     );
   }
 
+  if (
+    !authData.session ||
+    !authData.session.access_token
+  ) {
+    throw new Error(
+      "Login berhasil tetapi sesi tidak tersedia."
+    );
+  }
+
   return authData.session;
 }
 
 
-// Promise autentikasi global.
+// =================================
+// 3. GLOBAL AUTH PROMISE
+// =================================
+
 window.authReady = initializeJarvisAuth()
 
   .then(session => {
 
-    if (!session || !session.access_token) {
-      throw new Error(
-        "Sesi Supabase tidak tersedia."
-      );
-    }
+    window.jarvisAuthError = null;
 
     document.getElementById("status").textContent =
       "SUPABASE ONLINE • JARVIS SIAP";
 
-    console.log(
-      "JARVIS AUTH BERHASIL"
-    );
+    console.log("JARVIS AUTH BERHASIL");
 
     return session;
 
   })
 
-.catch(error => {
-  console.error("JARVIS AUTH ERROR:", error);
+  .catch(error => {
 
-  const status = document.getElementById("status");
+    console.error("JARVIS AUTH ERROR:", error);
 
-  if (status) {
-    status.textContent =
+    window.jarvisAuthError = error;
+
+    document.getElementById("status").textContent =
       "SUPABASE ERROR: " +
       (error.message || String(error));
-  }
 
-  return null;
-});
+    return null;
+
+  });
 
 </script>
 
 
-<!-- =================================
-     3. JARVIS MAIN SYSTEM
-================================= -->
-
+<!-- JARVIS MAIN SYSTEM -->
 <script>
 
-// API Vercel.
+// =================================
+// 4. API CONFIGURATION
+// =================================
+
 const API_URL =
   "https://jarvis-assistant-nine-omega.vercel.app/api/chat";
 
@@ -324,7 +342,10 @@ const sendBtn = document.getElementById("sendBtn");
 let voiceEnabled = true;
 
 
-// Riwayat percakapan.
+// =================================
+// 5. CHAT HISTORY
+// =================================
+
 let messages = [
 
   {
@@ -337,7 +358,7 @@ let messages = [
 
 
 // =================================
-// 4. AUTH SESSION
+// 6. AUTH SESSION
 // =================================
 
 async function getAuthSession() {
@@ -346,9 +367,11 @@ async function getAuthSession() {
 
   if (!session || !session.access_token) {
 
+    const originalError = window.jarvisAuthError;
+
     throw new Error(
-      "Autentikasi Supabase gagal. " +
-      "Periksa konfigurasi dan koneksi."
+      originalError?.message ||
+      "Sesi Supabase tidak tersedia."
     );
 
   }
@@ -358,7 +381,7 @@ async function getAuthSession() {
 
 
 // =================================
-// 5. DISPLAY MESSAGE
+// 7. CLEAN MARKDOWN
 // =================================
 
 function cleanMarkdown(text) {
@@ -369,6 +392,10 @@ function cleanMarkdown(text) {
 
 }
 
+
+// =================================
+// 8. DISPLAY MESSAGE
+// =================================
 
 function addMessage(text, sender, isError = false) {
 
@@ -390,7 +417,7 @@ function addMessage(text, sender, isError = false) {
 
 
 // =================================
-// 6. TEST VERCEL
+// 9. TEST VERCEL
 // =================================
 
 async function testVercel() {
@@ -413,47 +440,34 @@ async function testVercel() {
       method: "POST",
 
       headers: {
-
         "Content-Type": "application/json",
-
-        "Authorization":
-          `Bearer ${session.access_token}`
-
+        "Authorization": `Bearer ${session.access_token}`
       },
 
       body: JSON.stringify({
 
         messages: [
-
           {
             role: "user",
             content: "Tes koneksi JARVIS."
           }
-
         ]
 
       })
 
     });
 
-
     const raw = await response.text();
 
     let result;
 
     try {
-
       result = JSON.parse(raw);
-
     } catch {
-
       result = raw;
-
     }
 
-
     addMessage(
-
       "TES VERCEL HTTP " +
       response.status +
       "\n" +
@@ -462,18 +476,13 @@ async function testVercel() {
           ? result
           : JSON.stringify(result, null, 2)
       ),
-
       "bot",
-
       !response.ok
-
     );
-
 
     statusText.textContent = response.ok
       ? "VERCEL ONLINE"
       : "VERCEL ERROR HTTP " + response.status;
-
 
   } catch (error) {
 
@@ -496,7 +505,7 @@ async function testVercel() {
 
 
 // =================================
-// 7. SEND MESSAGE TO GROQ
+// 10. SEND MESSAGE TO AI
 // =================================
 
 async function sendMessage() {
@@ -512,14 +521,12 @@ async function sendMessage() {
   input.value = "";
 
   messages.push({
-
     role: "user",
     content: text
-
   });
 
 
-  // Pertanyaan waktu lokal.
+  // Pertanyaan waktu.
   const timeQuestion =
     /(jam berapa|pukul berapa|waktu sekarang|sekarang jam)/i;
 
@@ -556,7 +563,6 @@ async function sendMessage() {
       }
     ).format(now);
 
-
     let answer;
 
     if (
@@ -579,12 +585,9 @@ async function sendMessage() {
 
     }
 
-
     messages.push({
-
       role: "assistant",
       content: answer
-
     });
 
     addMessage(answer, "bot");
@@ -596,11 +599,9 @@ async function sendMessage() {
     statusText.textContent = "JARVIS ONLINE";
 
     return;
-
   }
 
 
-  // Mulai permintaan AI.
   sendBtn.disabled = true;
 
   statusText.textContent =
@@ -614,92 +615,60 @@ async function sendMessage() {
 
   try {
 
-    // Ambil sesi autentikasi.
     const session = await getAuthSession();
 
-
-    // Kirim pesan ke backend Vercel.
     const response = await fetch(API_URL, {
 
       method: "POST",
 
       headers: {
-
         "Content-Type": "application/json",
-
-        "Authorization":
-          `Bearer ${session.access_token}`
-
+        "Authorization": `Bearer ${session.access_token}`
       },
 
       body: JSON.stringify({
-
         messages: messages.slice(-20)
-
       })
 
     });
-
 
     const raw = await response.text();
 
     let data;
 
     try {
-
       data = JSON.parse(raw);
-
     } catch {
-
       throw new Error(
         "Respons server bukan JSON: " + raw
       );
-
     }
 
-
     if (!response.ok) {
-
       throw new Error(
         data.error || "HTTP " + response.status
       );
-
     }
-
 
     const answer =
       data.choices?.[0]?.message?.content;
 
-
     if (!answer) {
-
-      throw new Error(
-        "Jawaban AI kosong."
-      );
-
+      throw new Error("Jawaban AI kosong.");
     }
 
-
     messages.push({
-
       role: "assistant",
       content: answer
-
     });
 
-
-    loading.textContent =
-      cleanMarkdown(answer);
-
+    loading.textContent = cleanMarkdown(answer);
 
     if (voiceEnabled) {
       speak(answer);
     }
 
-
-    statusText.textContent =
-      "JARVIS ONLINE";
-
+    statusText.textContent = "JARVIS ONLINE";
 
   } catch (error) {
 
@@ -723,23 +692,20 @@ async function sendMessage() {
 
 
 // =================================
-// 8. ENTER TO SEND
+// 11. ENTER TO SEND
 // =================================
 
-input.addEventListener(
-  "keydown",
-  function(event) {
+input.addEventListener("keydown", function(event) {
 
-    if (event.key === "Enter") {
-      sendMessage();
-    }
-
+  if (event.key === "Enter") {
+    sendMessage();
   }
-);
+
+});
 
 
 // =================================
-// 9. TEXT TO SPEECH
+// 12. TEXT TO SPEECH
 // =================================
 
 function speak(text) {
@@ -763,7 +729,7 @@ function speak(text) {
 
 
 // =================================
-// 10. VOICE SETTINGS
+// 13. VOICE SETTINGS
 // =================================
 
 function toggleSpeech() {
@@ -771,9 +737,7 @@ function toggleSpeech() {
   voiceEnabled = !voiceEnabled;
 
   if (!voiceEnabled) {
-
     window.speechSynthesis?.cancel();
-
   }
 
   statusText.textContent =
@@ -785,7 +749,7 @@ function toggleSpeech() {
 
 
 // =================================
-// 11. SPEECH RECOGNITION
+// 14. SPEECH RECOGNITION
 // =================================
 
 function startVoice() {
@@ -793,7 +757,6 @@ function startVoice() {
   const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
-
 
   if (!SpeechRecognition) {
 
@@ -804,21 +767,15 @@ function startVoice() {
     );
 
     return;
-
   }
 
-
-  const recognition =
-    new SpeechRecognition();
+  const recognition = new SpeechRecognition();
 
   recognition.lang = "id-ID";
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
 
-
-  statusText.textContent =
-    "MENDENGARKAN...";
-
+  statusText.textContent = "MENDENGARKAN...";
 
   recognition.onresult = function(event) {
 
@@ -829,7 +786,6 @@ function startVoice() {
 
   };
 
-
   recognition.onerror = function(event) {
 
     statusText.textContent =
@@ -837,20 +793,15 @@ function startVoice() {
 
   };
 
-
   recognition.onend = function() {
 
     if (
       statusText.textContent === "MENDENGARKAN..."
     ) {
-
-      statusText.textContent =
-        "JARVIS ONLINE";
-
+      statusText.textContent = "JARVIS ONLINE";
     }
 
   };
-
 
   try {
 
@@ -870,7 +821,7 @@ function startVoice() {
 
 
 // =================================
-// 12. CLEAR CHAT
+// 15. CLEAR CHAT
 // =================================
 
 function clearChat() {
@@ -889,10 +840,7 @@ function clearChat() {
 </script>
 
 
-<!-- =================================
-     13. PWA SERVICE WORKER
-================================= -->
-
+<!-- PWA SERVICE WORKER -->
 <script>
 
 if ("serviceWorker" in navigator) {
@@ -902,20 +850,11 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js")
 
       .then(() => {
-
-        console.log(
-          "JARVIS PWA READY"
-        );
-
+        console.log("JARVIS PWA READY");
       })
 
       .catch(error => {
-
-        console.error(
-          "SERVICE WORKER ERROR:",
-          error
-        );
-
+        console.error("SERVICE WORKER ERROR:", error);
       });
 
   });
