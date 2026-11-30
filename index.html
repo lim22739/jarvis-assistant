@@ -203,7 +203,34 @@ let messages = [
 
 let voiceEnabled = true;
 
+
+function formatMarkdown(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/gs, "<strong>$1</strong>")
+    .replace(/__(.*?)__/gs, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/gs, "<em>$1</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\n/g, "<br>");
+}
+
 function addMessage(text, sender, isError = false) {
+  const element = document.createElement("div");
+
+  element.className =
+    "message " + sender +
+    (isError ? " error" : "");
+
+  element.innerHTML = formatMarkdown(text);
+
+  chat.appendChild(element);
+  chat.scrollTop = chat.scrollHeight;
+
+  return element;
+}
+
   const element = document.createElement("div");
 
   element.className =
@@ -336,13 +363,7 @@ try {
       content: answer
     });
 
-    loading.innerHTML = answer
-  .replace(/&/g, "&amp;")
-  .replace(/</g, "&lt;")
-  .replace(/>/g, "&gt;")
-  .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-  .replace(/\*(.*?)\*/g, "<em>$1</em>")
-  .replace(/\n/g, "<br>");
+    loading.innerHTML = formatMarkdown(answer);
 
     if (voiceEnabled) {
       speak(answer);
