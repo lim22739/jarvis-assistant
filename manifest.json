@@ -1,8 +1,8 @@
 
 {
-  "name": "JARVIS AI Assistant",
+  "name": "JARVIS ULTIMATE",
   "short_name": "JARVIS",
-  "description": "Personal voice assistant",
+  "description": "Personal AI voice assistant",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

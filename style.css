@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-utama: #050b14;
+  --bg-panel: #0a1526;
+  --bg-input: #07101d;
+  --aksen-biru: #00d4ff;
+  --aksen-biru-redup: rgba(0, 212, 255, 0.22);
+  --teks-utama: #e6f4ff;
+  --teks-redup: #88a6c0;
+  --garis-batas: rgba(0, 212, 255, 0.28);
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-utama);
+  color: var(--teks-utama);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.jarvis-app {
+  max-width: 520px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.jarvis-header {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.jarvis-header p {
+  font-size: 0.95rem;
+  color: var(--teks-utama);
+  letter-spacing: 0.2px;
+}
+
+.jarvis-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.jarvis-orb {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #0d2847 0%, #061224 68%, #030811 100%);
+  border: 2px solid var(--aksen-biru);
+  box-shadow:
+    0 0 24px var(--aksen-biru-redup),
+    0 0 48px rgba(0, 212, 255, 0.14),
+    inset 0 0 22px rgba(0, 212, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.1rem;
+  font-weight: 700;
+  color: var(--aksen-biru);
+  text-shadow: 0 0 16px rgba(0, 212, 255, 0.65);
+  user-select: none;
+}
+
+#statusText,
+.status-text,
+#status {
+  font-size: 0.88rem;
+  color: var(--aksen-biru);
+  text-align: center;
+  min-height: 1.3em;
+}
+
+.jarvis-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-mic,
+.mic-btn,
+#micBtn,
+#tombolMikrofon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #0b243d;
+  color: var(--aksen-biru);
+  border: 1.5px solid var(--aksen-biru);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-stop,
+#tombolStopVoice {
+  padding: 13px 18px;
+  background-color: rgba(255, 77, 109, 0.12);
+  color: #ff859b;
+  border: 1px solid rgba(255, 77, 109, 0.45);
+}
+
+.btn-auto,
+#tombolAutoVoice {
+  padding: 13px 18px;
+  background-color: rgba(25, 211, 158, 0.12);
+  color: #6df0c8;
+  border: 1px solid rgba(25, 211, 158, 0.45);
+}
+
+.jarvis-chat-box {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--garis-batas);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.jarvis-chat-box h2 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: var(--aksen-biru);
+  text-transform: uppercase;
+}
+
+.conversation-list,
+.conversation,
+#conversation,
+#jarvisConversation {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.msg-jarvis,
+.msg-user {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  word-wrap: break-word;
+}
+
+.msg-jarvis {
+  background-color: rgba(0, 212, 255, 0.08);
+  border-left: 3px solid var(--aksen-biru);
+  color: var(--teks-utama);
+}
+
+.msg-user {
+  background-color: rgba(136, 166, 192, 0.12);
+  border-left: 3px solid var(--teks-redup);
+  color: #ffffff;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#inputPerintah,
+input[placeholder*="Ketik perintah"] {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--garis-batas);
+  background-color: var(--bg-input);
+  color: var(--teks-utama);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+#inputPerintah:focus,
+input[placeholder*="Ketik perintah"]:focus {
+  border-color: var(--aksen-biru);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.16);
+}
+
+#inputPerintah::placeholder,
+input[placeholder*="Ketik perintah"]::placeholder {
+  color: var(--teks-redup);
+}
+
+.btn-send,
+#tombolKirim {
+  padding: 11px 16px;
+  background-color: var(--aksen-biru);
+  color: #04101c;
+  border: none;
+}
+
+.jarvis-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: var(--teks-redup);
+  text-transform: uppercase;
+  padding-top: 4px;
+}
