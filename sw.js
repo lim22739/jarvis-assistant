@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "jarvis-ultimate-v1";
+const CACHE_NAME = "jarvis-ultimate-v2";
 
 const FILES = [
   "./",
@@ -10,9 +9,15 @@ const FILES = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(FILES)
-    )
+    caches.open(CACHE_NAME).then(async cache => {
+      for (const file of FILES) {
+        try {
+          await cache.add(file);
+        } catch (error) {
+          console.log("Cache gagal:", file, error);
+        }
+      }
+    })
   );
 
   self.skipWaiting();
@@ -37,24 +42,11 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(event.request.url);
 
-  // Jangan menyimpan permintaan AI atau API.
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, copy);
-          });
-        }
-
-        return response;
-      });
+      return cached || fetch(event.request);
     })
   );
 });
