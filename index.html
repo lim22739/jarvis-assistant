@@ -9,106 +9,131 @@
 <title>JARVIS ULTIMATE</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#07111f;
-  color:#eaf7ff;
-  font-family:Arial,sans-serif;
-  min-height:100vh
+* {
+  box-sizing: border-box;
 }
-header{
-  padding:20px;
-  text-align:center;
-  border-bottom:1px solid #17364d
+
+body {
+  margin: 0;
+  background: #07111f;
+  color: #eaf7ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
-.logo{
-  color:#35d9ff;
-  font-size:30px;
-  font-weight:bold;
-  letter-spacing:5px
+
+header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #17364d;
 }
-.status{
-  color:#7b9aad;
-  font-size:12px;
-  margin-top:8px
+
+.logo {
+  color: #35d9ff;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 5px;
 }
-main{
-  max-width:700px;
-  margin:auto;
-  padding:15px
+
+.status {
+  color: #7b9aad;
+  font-size: 12px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
 }
-#chat{
-  height:60vh;
-  min-height:300px;
-  overflow-y:auto;
-  padding:12px;
-  border:1px solid #17364d;
-  border-radius:15px;
-  background:#0b1b2b
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
 }
-.message{
-  padding:12px;
-  margin:10px 0;
-  border-radius:12px;
-  line-height:1.5;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere
+
+#chat {
+  height: 60vh;
+  min-height: 300px;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid #17364d;
+  border-radius: 15px;
+  background: #0b1b2b;
 }
-.user{
-  background:#123b57;
-  margin-left:35px
+
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.bot{
-  background:#142a3b;
-  margin-right:35px;
-  border-left:3px solid #35d9ff
+
+.user {
+  background: #123b57;
+  margin-left: 35px;
 }
-.error{
-  color:#ff8585;
-  border-left-color:#ff5555
+
+.bot {
+  background: #142a3b;
+  margin-right: 35px;
+  border-left: 3px solid #35d9ff;
 }
-.controls{
-  display:flex;
-  gap:8px;
-  margin-top:12px
+
+.error {
+  color: #ff8585;
+  border-left-color: #ff5555;
 }
-input{
-  flex:1;
-  min-width:0;
-  padding:15px;
-  border-radius:10px;
-  border:1px solid #244b65;
-  background:#102438;
-  color:white;
-  outline:none
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
 }
-button{
-  padding:12px 15px;
-  border:none;
-  border-radius:10px;
-  background:#087fa8;
-  color:white;
-  font-weight:bold;
-  cursor:pointer
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #244b65;
+  background: #102438;
+  color: white;
+  outline: none;
 }
-button:disabled{opacity:.5}
-.secondary{background:#18354b}
-.actions{
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-  flex-wrap:wrap
+
+button {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #087fa8;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
 }
-.actions button{
-  flex:1;
-  min-width:100px
+
+button:disabled {
+  opacity: 0.5;
 }
-footer{
-  text-align:center;
-  padding:20px;
-  color:#658398;
-  font-size:12px
+
+.secondary {
+  background: #18354b;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  flex: 1;
+  min-width: 100px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #658398;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -118,156 +143,162 @@ footer{
 <header>
   <div class="logo">J.A.R.V.I.S</div>
   <div class="status" id="status">
-    SYSTEM ONLINE • MEMUAT AUTENTIKASI
+    SYSTEM ONLINE • MEMUAT...
   </div>
 </header>
 
 <main>
 
-<div id="chat">
-  <div class="message bot">
-    Halo! Saya JARVIS. Sistem siap menerima perintah.
+  <div id="chat">
+    <div class="message bot">
+      Halo! Saya JARVIS. Sistem siap menerima perintah.
+    </div>
   </div>
-</div>
 
-<div class="controls">
-  <input
-    id="message"
-    type="text"
-    placeholder="Ketik pesan untuk JARVIS..."
-    autocomplete="off"
-  >
-  <button id="sendBtn" onclick="sendMessage()">
-    KIRIM
-  </button>
-</div>
+  <div class="controls">
+    <input
+      id="message"
+      type="text"
+      placeholder="Ketik pesan untuk JARVIS..."
+      autocomplete="off"
+    >
 
-<div class="actions">
+    <button id="sendBtn" onclick="sendMessage()">
+      KIRIM
+    </button>
+  </div>
 
-  <button onclick="testVercel()" style="width:100%">
-    TES KONEKSI VERCEL
-  </button>
+  <div class="actions">
 
-  <button class="secondary" onclick="startVoice()">
-    🎤 BICARA
-  </button>
+    <button onclick="testVercel()">
+      TES KONEKSI VERCEL
+    </button>
 
-  <button class="secondary" onclick="toggleSpeech()">
-    🔊 SUARA
-  </button>
+    <button class="secondary" onclick="startVoice()">
+      🎤 BICARA
+    </button>
 
-  <button class="secondary" onclick="clearChat()">
-    HAPUS CHAT
-  </button>
+    <button class="secondary" onclick="toggleSpeech()">
+      🔊 SUARA
+    </button>
 
-</div>
+    <button class="secondary" onclick="clearChat()">
+      HAPUS CHAT
+    </button>
+
+  </div>
+
 </main>
 
 <footer>
-JARVIS ULTIMATE • AI POWERED BY GROQ
+  JARVIS ULTIMATE • AI POWERED BY GROQ
 </footer>
 
-<!-- SUPABASE SDK -->
+
+<!-- =================================
+     1. SUPABASE SDK
+================================= -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- =================================
+     2. SUPABASE CONFIGURATION
+================================= -->
 
 <script>
 
-// ==================================
-// 1. SUPABASE CONFIGURATION
-// ==================================
+// Masukkan konfigurasi Supabase asli.
+const SUPABASE_URL = "ISI_PROJECT_URL_ASLI";
+const SUPABASE_ANON_KEY = "ISI_PUBLISHABLE_KEY_ASLI";
 
-const SUPABASE_URL = "https://iqmcbbdzsxodsiumtfrr.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_JZjVtw8aK0ydMMOwU9k0wg_uhnzqUdU;
-
-if (
-  SUPABASE_URL.includes("ISI_DENGAN") ||
-  SUPABASE_ANON_KEY.includes("ISI_DENGAN")
-) {
-  throw new Error("Konfigurasi Supabase belum diisi.");
-}
-
-if (!window.supabase) {
-  throw new Error("Supabase SDK gagal dimuat.");
-}
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-
-// ==================================
-// 2. SUPABASE AUTHENTICATION
-// ==================================
+let supabaseClient = null;
 
 async function initializeJarvisAuth() {
 
+  // Periksa SDK.
+  if (!window.supabase) {
+    throw new Error(
+      "Supabase SDK gagal dimuat."
+    );
+  }
+
+  // Periksa konfigurasi.
+  if (
+    SUPABASE_URL.includes("ISI_") ||
+    SUPABASE_ANON_KEY.includes("ISI_")
+  ) {
+    throw new Error(
+      "URL atau Publishable Key belum diisi."
+    );
+  }
+
+  // Buat client satu kali.
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  // Periksa sesi.
   const { data, error } =
     await supabaseClient.auth.getSession();
 
-  if (error) throw error;
+  if (error) {
+    throw new Error(
+      "Gagal mengambil sesi: " + error.message
+    );
+  }
 
+  // Jika sesi sudah ada.
   if (data.session) {
-    console.log("JARVIS USER:", data.session.user.id);
     return data.session;
   }
 
+  // Login anonim.
   const { data: authData, error: authError } =
     await supabaseClient.auth.signInAnonymously();
 
-  if (authError) throw authError;
-
-  console.log(
-    "JARVIS AUTH BERHASIL:",
-    authData.user.id
-  );
+  if (authError) {
+    throw new Error(
+      "Login anonim gagal: " + authError.message
+    );
+  }
 
   return authData.session;
 }
 
 
-// Promise global, dibuat satu kali.
-
+// Promise autentikasi global.
 window.authReady = initializeJarvisAuth()
+
   .then(session => {
+
     if (!session || !session.access_token) {
-      throw new Error("Sesi Supabase tidak tersedia.");
+      throw new Error(
+        "Sesi Supabase tidak tersedia."
+      );
     }
 
     document.getElementById("status").textContent =
       "SUPABASE ONLINE • JARVIS SIAP";
 
-    return session;
-  })
-  .catch(error => {
-    console.error("JARVIS AUTH ERROR:", error);
-
-    document.getElementById("status").textContent =
-      "SUPABASE AUTH GAGAL";
-
-    return null;
-  });
-  
-  .then(session => {
-
-    if (!session || !session.access_token) {
-      throw new Error("Sesi Supabase tidak tersedia.");
-    }
-
-    document.getElementById("status").textContent =
-      "SUPABASE ONLINE • JARVIS SIAP";
-
-    console.log("JARVIS AUTH STATUS: BERHASIL");
+    console.log(
+      "JARVIS AUTH BERHASIL"
+    );
 
     return session;
 
   })
+
   .catch(error => {
 
-    console.error("JARVIS AUTH ERROR:", error);
+    console.error(
+      "JARVIS AUTH ERROR:",
+      error
+    );
 
     document.getElementById("status").textContent =
-      "SUPABASE AUTH GAGAL";
+      "AUTH GAGAL: " + error.message;
 
     return null;
 
@@ -276,12 +307,13 @@ window.authReady = initializeJarvisAuth()
 </script>
 
 
+<!-- =================================
+     3. JARVIS MAIN SYSTEM
+================================= -->
+
 <script>
 
-// ==================================
-// 3. JARVIS MAIN CONFIGURATION
-// ==================================
-
+// API Vercel.
 const API_URL =
   "https://jarvis-assistant-nine-omega.vercel.app/api/chat";
 
@@ -290,37 +322,45 @@ const input = document.getElementById("message");
 const statusText = document.getElementById("status");
 const sendBtn = document.getElementById("sendBtn");
 
-let messages = [
-  {
-    role: "system",
-    content:
-      "Kamu adalah JARVIS, asisten AI yang ramah dan cerdas. Jawab dalam bahasa Indonesia dengan jelas dan mudah dipahami. Jangan mengaku melakukan tindakan pada perangkat jika belum benar-benar dilakukan."
-  }
-];
-
 let voiceEnabled = true;
 
 
-// ==================================
+// Riwayat percakapan.
+let messages = [
+
+  {
+    role: "system",
+    content:
+      "Kamu adalah JARVIS, asisten AI yang ramah dan cerdas. Jawab menggunakan bahasa Indonesia yang jelas, natural, dan mudah dipahami. Jangan mengaku telah melakukan tindakan pada perangkat jika belum benar-benar dilakukan."
+  }
+
+];
+
+
+// =================================
 // 4. AUTH SESSION
-// ==================================
+// =================================
 
 async function getAuthSession() {
 
   const session = await window.authReady;
+
   if (!session || !session.access_token) {
+
     throw new Error(
-      "Autentikasi Supabase gagal. Periksa URL dan Publishable Key."
+      "Autentikasi Supabase gagal. " +
+      "Periksa konfigurasi dan koneksi."
     );
+
   }
 
   return session;
 }
 
 
-// ==================================
-// 5. MESSAGE DISPLAY
-// ==================================
+// =================================
+// 5. DISPLAY MESSAGE
+// =================================
 
 function cleanMarkdown(text) {
 
@@ -329,6 +369,7 @@ function cleanMarkdown(text) {
     .replace(/__/g, "");
 
 }
+
 
 function addMessage(text, sender, isError = false) {
 
@@ -342,17 +383,24 @@ function addMessage(text, sender, isError = false) {
   element.textContent = cleanMarkdown(text);
 
   chat.appendChild(element);
+
   chat.scrollTop = chat.scrollHeight;
 
   return element;
 }
 
 
-// ==================================
-// 6. VERCEL CONNECTION TEST
-// ==================================
+// =================================
+// 6. TEST VERCEL
+// =================================
 
 async function testVercel() {
+
+  const button = document.querySelector(
+    'button[onclick="testVercel()"]'
+  );
+
+  button.disabled = true;
 
   try {
 
@@ -366,32 +414,47 @@ async function testVercel() {
       method: "POST",
 
       headers: {
+
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${session.access_token}`
+
+        "Authorization":
+          `Bearer ${session.access_token}`
+
       },
 
       body: JSON.stringify({
+
         messages: [
+
           {
             role: "user",
-            content: "Tes koneksi JARVIS"
+            content: "Tes koneksi JARVIS."
           }
+
         ]
+
       })
 
     });
+
 
     const raw = await response.text();
 
     let result;
 
     try {
+
       result = JSON.parse(raw);
+
     } catch {
+
       result = raw;
+
     }
 
+
     addMessage(
+
       "TES VERCEL HTTP " +
       response.status +
       "\n" +
@@ -400,14 +463,18 @@ async function testVercel() {
           ? result
           : JSON.stringify(result, null, 2)
       ),
+
       "bot",
+
       !response.ok
+
     );
 
-    statusText.textContent =
-      response.ok
-        ? "VERCEL ONLINE"
-        : "TES VERCEL GAGAL";
+
+    statusText.textContent = response.ok
+      ? "VERCEL ONLINE"
+      : "VERCEL ERROR HTTP " + response.status;
+
 
   } catch (error) {
 
@@ -420,30 +487,40 @@ async function testVercel() {
     statusText.textContent =
       "KONEKSI GAGAL";
 
+  } finally {
+
+    button.disabled = false;
+
   }
 
 }
 
 
-// ==================================
+// =================================
 // 7. SEND MESSAGE TO GROQ
-// ==================================
+// =================================
 
 async function sendMessage() {
 
   const text = input.value.trim();
 
-  if (!text || sendBtn.disabled) return;
+  if (!text || sendBtn.disabled) {
+    return;
+  }
 
   addMessage(text, "user");
 
   input.value = "";
 
   messages.push({
+
     role: "user",
     content: text
+
   });
 
+
+  // Pertanyaan waktu lokal.
   const timeQuestion =
     /(jam berapa|pukul berapa|waktu sekarang|sekarang jam)/i;
 
@@ -451,78 +528,115 @@ async function sendMessage() {
     /(tanggal berapa|hari apa|hari ini|bulan apa|tahun berapa)/i;
 
 
-  // LOCAL TIME
-  if (timeQuestion.test(text) || dateQuestion.test(text)) {
+  if (
+    timeQuestion.test(text) ||
+    dateQuestion.test(text)
+  ) {
 
     const now = new Date();
 
-    const time = new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Jakarta",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23"
-    }).format(now);
+    const time = new Intl.DateTimeFormat(
+      "id-ID",
+      {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      }
+    ).format(now);
 
-    const date = new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Jakarta",
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    }).format(now);
+    const date = new Intl.DateTimeFormat(
+      "id-ID",
+      {
+        timeZone: "Asia/Jakarta",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }
+    ).format(now);
+
 
     let answer;
 
-    if (timeQuestion.test(text) && dateQuestion.test(text)) {
-      answer = `Sekarang pukul ${time} WIB, ${date}.`;
+    if (
+      timeQuestion.test(text) &&
+      dateQuestion.test(text)
+    ) {
+
+      answer =
+        `Sekarang pukul ${time} WIB, ${date}.`;
+
     } else if (timeQuestion.test(text)) {
-      answer = `Sekarang pukul ${time} WIB.`;
+
+      answer =
+        `Sekarang pukul ${time} WIB.`;
+
     } else {
-      answer = `Hari ini ${date}.`;
+
+      answer =
+        `Hari ini ${date}.`;
+
     }
 
+
     messages.push({
+
       role: "assistant",
       content: answer
+
     });
 
     addMessage(answer, "bot");
 
-    if (voiceEnabled) speak(answer);
+    if (voiceEnabled) {
+      speak(answer);
+    }
 
     statusText.textContent = "JARVIS ONLINE";
 
     return;
+
   }
 
 
+  // Mulai permintaan AI.
   sendBtn.disabled = true;
 
   statusText.textContent =
     "JARVIS SEDANG BERPIKIR...";
 
-  const loading =
-    addMessage("Menghubungkan ke AI...", "bot");
+  const loading = addMessage(
+    "Menghubungkan ke AI...",
+    "bot"
+  );
 
 
   try {
 
-    // Wait for Supabase authentication.
+    // Ambil sesi autentikasi.
     const session = await getAuthSession();
 
-    // Send authenticated request.
+
+    // Kirim pesan ke backend Vercel.
     const response = await fetch(API_URL, {
 
       method: "POST",
 
       headers: {
+
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${session.access_token}`
+
+        "Authorization":
+          `Bearer ${session.access_token}`
+
       },
 
       body: JSON.stringify({
+
         messages: messages.slice(-20)
+
       })
 
     });
@@ -533,36 +647,60 @@ async function sendMessage() {
     let data;
 
     try {
+
       data = JSON.parse(raw);
+
     } catch {
+
       throw new Error(
         "Respons server bukan JSON: " + raw
       );
+
     }
 
+
     if (!response.ok) {
+
       throw new Error(
         data.error || "HTTP " + response.status
       );
+
     }
+
 
     const answer =
       data.choices?.[0]?.message?.content;
 
+
     if (!answer) {
-      throw new Error("Jawaban AI kosong.");
+
+      throw new Error(
+        "Jawaban AI kosong."
+      );
+
     }
 
+
     messages.push({
+
       role: "assistant",
       content: answer
+
     });
 
-    loading.textContent = cleanMarkdown(answer);
 
-    if (voiceEnabled) speak(answer);
+    loading.textContent =
+      cleanMarkdown(answer);
 
-    statusText.textContent = "JARVIS ONLINE";
+
+    if (voiceEnabled) {
+      speak(answer);
+    }
+
+
+    statusText.textContent =
+      "JARVIS ONLINE";
+
 
   } catch (error) {
 
@@ -577,6 +715,7 @@ async function sendMessage() {
   } finally {
 
     sendBtn.disabled = false;
+
     chat.scrollTop = chat.scrollHeight;
 
   }
@@ -584,26 +723,31 @@ async function sendMessage() {
 }
 
 
-// ==================================
+// =================================
 // 8. ENTER TO SEND
-// ==================================
+// =================================
 
-input.addEventListener("keydown", function(event) {
+input.addEventListener(
+  "keydown",
+  function(event) {
 
-  if (event.key === "Enter") {
-    sendMessage();
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+
   }
+);
 
-});
 
-
-// ==================================
+// =================================
 // 9. TEXT TO SPEECH
-// ==================================
+// =================================
 
 function speak(text) {
 
-  if (!("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) {
+    return;
+  }
 
   window.speechSynthesis.cancel();
 
@@ -619,16 +763,18 @@ function speak(text) {
 }
 
 
-// ==================================
+// =================================
 // 10. VOICE SETTINGS
-// ==================================
+// =================================
 
 function toggleSpeech() {
 
   voiceEnabled = !voiceEnabled;
 
   if (!voiceEnabled) {
+
     window.speechSynthesis?.cancel();
+
   }
 
   statusText.textContent =
@@ -639,9 +785,9 @@ function toggleSpeech() {
 }
 
 
-// ==================================
+// =================================
 // 11. SPEECH RECOGNITION
-// ==================================
+// =================================
 
 function startVoice() {
 
@@ -649,24 +795,31 @@ function startVoice() {
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
+
   if (!SpeechRecognition) {
 
     addMessage(
-      "Browser tidak mendukung pengenalan suara. Gunakan Chrome atau microphone keyboard.",
+      "Browser tidak mendukung pengenalan suara. Gunakan fitur mikrofon pada keyboard.",
       "bot",
       true
     );
 
     return;
+
   }
 
-  const recognition = new SpeechRecognition();
+
+  const recognition =
+    new SpeechRecognition();
 
   recognition.lang = "id-ID";
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
 
-  statusText.textContent = "MENDENGARKAN...";
+
+  statusText.textContent =
+    "MENDENGARKAN...";
+
 
   recognition.onresult = function(event) {
 
@@ -677,6 +830,7 @@ function startVoice() {
 
   };
 
+
   recognition.onerror = function(event) {
 
     statusText.textContent =
@@ -684,22 +838,41 @@ function startVoice() {
 
   };
 
+
   recognition.onend = function() {
 
-    if (statusText.textContent === "MENDENGARKAN...") {
-      statusText.textContent = "JARVIS ONLINE";
+    if (
+      statusText.textContent === "MENDENGARKAN..."
+    ) {
+
+      statusText.textContent =
+        "JARVIS ONLINE";
+
     }
 
   };
 
-  recognition.start();
+
+  try {
+
+    recognition.start();
+
+  } catch (error) {
+
+    addMessage(
+      "Microphone error: " + error.message,
+      "bot",
+      true
+    );
+
+  }
 
 }
 
 
-// ==================================
+// =================================
 // 12. CLEAR CHAT
-// ==================================
+// =================================
 
 function clearChat() {
 
@@ -717,9 +890,9 @@ function clearChat() {
 </script>
 
 
-<!-- ==================================
+<!-- =================================
      13. PWA SERVICE WORKER
-================================== -->
+================================= -->
 
 <script>
 
@@ -730,11 +903,20 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js")
 
       .then(() => {
-        console.log("JARVIS PWA READY");
+
+        console.log(
+          "JARVIS PWA READY"
+        );
+
       })
 
       .catch(error => {
-        console.error("SW ERROR:", error);
+
+        console.error(
+          "SERVICE WORKER ERROR:",
+          error
+        );
+
       });
 
   });
